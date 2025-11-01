@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Number Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Phone Number Tracker</h1>
+            <p class="subtitle">Track and manage phone number information</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Add Phone Number Section -->
+            <section class="card add-section">
+                <h2>Add Phone Number to Track</h2>
+                <form id="addPhoneForm">
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="+1 (555) 123-4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name</label>
+                        <input type="text" id="ownerName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="New York, USA">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" placeholder="Additional information..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add to Tracker</button>
+                </form>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalTracked">0</h3>
+                        <p>Total Tracked</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📞</div>
+                    <div class="stat-info">
+                        <h3 id="totalCalls">0</h3>
+                        <p>Total Calls</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-info">
+                        <h3 id="totalSMS">0</h3>
+                        <p>Total SMS</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-info">
+                        <h3 id="uniqueLocations">0</h3>
+                        <p>Locations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tracked Numbers Section -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Tracked Phone Numbers</h2>
+                    <div class="actions">
+                        <button class="btn btn-secondary" onclick="exportData()">📥 Export Data</button>
+                        <button class="btn btn-secondary" onclick="clearAllData()">🗑️ Clear All</button>
+                    </div>
+                </div>
+                <div id="trackedList" class="tracked-list">
+                    <p class="empty-state">No phone numbers tracked yet. Add one above to get started.</p>
+                </div>
+            </section>
+
+            <!-- Activity Log Section -->
+            <section class="card">
+                <h2>Recent Activity Log</h2>
+                <div id="activityLog" class="activity-log">
+                    <p class="empty-state">No activity recorded yet.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for Phone Details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Phone Number Details</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
